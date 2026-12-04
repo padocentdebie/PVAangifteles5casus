@@ -125,6 +125,34 @@
         .feedback-input-area { display: none; margin-top: 10px; }
         .admin-section { margin-top: 60px; border-top: 1px solid #ddd; padding-top: 20px; text-align: right; }
         .btn-reset { background: var(--gevaar-rood); color: white; border: none; padding: 6px 12px; cursor: pointer; font-size: 11px; border-radius: 2px; }
+        .fc-container { background: #f9fafc; border: 1px solid #d5dbe5; border-left: 5px solid var(--politie-blauw); border-radius: 4px; padding: 16px 20px; margin-bottom: 22px; }
+        .fc-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .fc-title { font-weight: bold; color: var(--politie-blauw); font-size: 14px; text-transform: uppercase; }
+        .fc-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+        .fc-btn { background: var(--wit); color: var(--politie-blauw); border: 1px solid var(--politie-blauw); padding: 6px 11px; font-size: 12px; font-weight: bold; border-radius: 3px; cursor: pointer; }
+        .fc-btn:hover { background: var(--politie-geel); }
+        #fcBody { margin-top: 14px; }
+        .fc-stage { display: flex; justify-content: center; margin-bottom: 12px; }
+        .fc-card { width: 100%; max-width: 560px; height: 185px; perspective: 1000px; cursor: pointer; outline: none; }
+        .fc-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.45s; transform-style: preserve-3d; }
+        .fc-card.is-flipped .fc-card-inner { transform: rotateY(180deg); }
+        .fc-card-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 6px; padding: 18px 22px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; box-shadow: 0 3px 10px rgba(0, 32, 91, 0.12); overflow-y: auto; }
+        .fc-card-front { background: var(--wit); border: 2px solid var(--politie-blauw); color: var(--politie-blauw); }
+        .fc-card-back { background: var(--politie-blauw); border: 2px solid var(--politie-geel); color: var(--wit); transform: rotateY(180deg); }
+        .fc-face-label { font-size: 10px; font-weight: bold; letter-spacing: 0.8px; text-transform: uppercase; opacity: 0.75; }
+        .fc-card-back .fc-face-label { color: var(--politie-geel); opacity: 1; }
+        .fc-face-text { font-size: 24px; font-weight: bold; line-height: 1.3; margin: 8px 0; word-break: break-word; }
+        .fc-face-meaning { font-size: 16px; font-weight: normal; line-height: 1.45; }
+        .fc-face-hint { font-size: 11px; opacity: 0.65; font-style: italic; }
+        .fc-nav { display: flex; justify-content: center; align-items: center; gap: 16px; }
+        .fc-nav-btn { background: var(--politie-blauw); color: var(--wit); border: none; padding: 8px 16px; font-size: 12px; font-weight: bold; border-radius: 3px; cursor: pointer; }
+        .fc-nav-btn:hover { background: #00338d; }
+        .fc-counter { font-size: 13px; font-weight: bold; color: var(--politie-blauw); min-width: 110px; text-align: center; }
+        .fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+        .fc-card-mini { max-width: none; height: 150px; }
+        .fc-card-mini .fc-card-face { padding: 12px 14px; justify-content: center; gap: 6px; }
+        .fc-card-mini .fc-face-text { font-size: 16px; margin: 2px 0; }
+        .fc-card-mini .fc-face-meaning { font-size: 13px; line-height: 1.35; }
     </style>
 </head>
 <body>
@@ -297,6 +325,43 @@
                 Vul het kruiswoordraadsel in (1 punt per goed woord, max. 28 punten). Klik op een vakje of omschrijving en typ direct.
                 <strong>Afsluiting:</strong> Zodra de laatste ingelogde student zijn teksten heeft ingeleverd, komen eerst 5 seconden de scores in beeld en springen alle schermen terug naar Scherm 1 voor het klassikaal nakijken.
             </p>
+        </div>
+        <div class="fc-container" id="flashcardsSection">
+            <div class="fc-header">
+                <div class="fc-title">FLASHCARDS WOORDENSCHAT (28 WOORDEN)</div>
+                <div class="fc-controls">
+                    <button type="button" class="fc-btn" id="fcToggleSideBtn" onclick="fcToggleStartSide()">Startzijde: Woord</button>
+                    <button type="button" class="fc-btn" onclick="fcShuffle()">Schudden</button>
+                    <button type="button" class="fc-btn" id="fcViewModeBtn" onclick="fcToggleViewMode()">Alle 28 kaarten tonen</button>
+                    <button type="button" class="fc-btn" id="fcCollapseBtn" onclick="fcToggleCollapse()">Verbergen</button>
+                </div>
+            </div>
+            <div id="fcBody">
+                <div id="fcDeckView">
+                    <div class="fc-stage">
+                        <div class="fc-card" id="fcMainCard" onclick="fcFlipMainCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();fcFlipMainCard();}" tabindex="0" role="button" aria-label="Flashcard omdraaien">
+                            <div class="fc-card-inner">
+                                <div class="fc-card-face fc-card-front">
+                                    <span class="fc-face-label" id="fcFrontLabel">WOORD</span>
+                                    <div class="fc-face-text" id="fcFrontText"></div>
+                                    <span class="fc-face-hint">Klik op de kaart om om te draaien</span>
+                                </div>
+                                <div class="fc-card-face fc-card-back">
+                                    <span class="fc-face-label" id="fcBackLabel">BETEKENIS</span>
+                                    <div class="fc-face-text fc-face-meaning" id="fcBackText"></div>
+                                    <span class="fc-face-hint">Klik op de kaart om terug te draaien</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fc-nav">
+                        <button type="button" class="fc-nav-btn" onclick="fcPrevCard()">← Vorige</button>
+                        <span class="fc-counter" id="fcCounter">Kaart 1 van 28</span>
+                        <button type="button" class="fc-nav-btn" onclick="fcNextCard()">Volgende →</button>
+                    </div>
+                </div>
+                <div id="fcGridView" class="fc-grid" style="display:none;"></div>
+            </div>
         </div>
         <div class="phase2-score-banner" id="phase4ScoreBanner"></div>
         <div class="crossword-layout">
@@ -1192,6 +1257,151 @@
     };
 
     // =========================================================================
+    // FASE 4: FLASHCARDS (WOORDEN & BETEKENISSEN UIT CROSSWORD_WORDS)
+    // =========================================================================
+    let fcCards = [];
+    let fcIndex = 0;
+    let fcShowMeaningFirst = false;
+    let fcGridMode = false;
+    let fcCollapsed = false;
+
+    function formatFlashcardWord(word) {
+        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    }
+
+    function initFlashcards() {
+        fcCards = CROSSWORD_WORDS.map(w => ({
+            word: formatFlashcardWord(w.word),
+            meaning: w.clue
+        }));
+        fcIndex = 0;
+        fcRender();
+    }
+
+    function fcRender() {
+        const cardData = fcCards[fcIndex];
+        if (!cardData) return;
+
+        const mainCard = document.getElementById("fcMainCard");
+        const inner = mainCard.querySelector(".fc-card-inner");
+        if (mainCard.classList.contains("is-flipped") && inner) {
+            inner.style.transition = "none";
+            mainCard.classList.remove("is-flipped");
+            void inner.offsetWidth;
+            inner.style.transition = "";
+        }
+
+        const frontLabel = document.getElementById("fcFrontLabel");
+        const frontText = document.getElementById("fcFrontText");
+        const backLabel = document.getElementById("fcBackLabel");
+        const backText = document.getElementById("fcBackText");
+
+        if (fcShowMeaningFirst) {
+            frontLabel.textContent = "BETEKENIS";
+            frontText.textContent = cardData.meaning;
+            frontText.className = "fc-face-text fc-face-meaning";
+            backLabel.textContent = "WOORD";
+            backText.textContent = cardData.word;
+            backText.className = "fc-face-text";
+        } else {
+            frontLabel.textContent = "WOORD";
+            frontText.textContent = cardData.word;
+            frontText.className = "fc-face-text";
+            backLabel.textContent = "BETEKENIS";
+            backText.textContent = cardData.meaning;
+            backText.className = "fc-face-text fc-face-meaning";
+        }
+
+        document.getElementById("fcCounter").textContent = `Kaart ${fcIndex + 1} van ${fcCards.length}`;
+        document.getElementById("fcToggleSideBtn").textContent = fcShowMeaningFirst ? "Startzijde: Betekenis" : "Startzijde: Woord";
+
+        if (fcGridMode) fcRenderGrid();
+    }
+
+    function fcRenderGrid() {
+        const grid = document.getElementById("fcGridView");
+        grid.innerHTML = "";
+        fcCards.forEach(c => {
+            const card = document.createElement("div");
+            card.className = "fc-card fc-card-mini";
+            card.tabIndex = 0;
+            card.setAttribute("role", "button");
+            card.setAttribute("aria-label", `Flashcard ${c.word} omdraaien`);
+            const frontLbl = fcShowMeaningFirst ? "BETEKENIS" : "WOORD";
+            const frontTxt = fcShowMeaningFirst ? c.meaning : c.word;
+            const frontCls = fcShowMeaningFirst ? "fc-face-text fc-face-meaning" : "fc-face-text";
+            const backLbl = fcShowMeaningFirst ? "WOORD" : "BETEKENIS";
+            const backTxt = fcShowMeaningFirst ? c.word : c.meaning;
+            const backCls = fcShowMeaningFirst ? "fc-face-text" : "fc-face-text fc-face-meaning";
+
+            card.innerHTML = `
+                <div class="fc-card-inner">
+                    <div class="fc-card-face fc-card-front">
+                        <span class="fc-face-label">${frontLbl}</span>
+                        <div class="${frontCls}">${escapeHtml(frontTxt)}</div>
+                    </div>
+                    <div class="fc-card-face fc-card-back">
+                        <span class="fc-face-label">${backLbl}</span>
+                        <div class="${backCls}">${escapeHtml(backTxt)}</div>
+                    </div>
+                </div>
+            `;
+            card.addEventListener("click", () => card.classList.toggle("is-flipped"));
+            card.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    card.classList.toggle("is-flipped");
+                }
+            });
+            grid.appendChild(card);
+        });
+    }
+
+    window.fcFlipMainCard = function() {
+        document.getElementById("fcMainCard").classList.toggle("is-flipped");
+    };
+
+    window.fcPrevCard = function() {
+        if (!fcCards.length) return;
+        fcIndex = (fcIndex - 1 + fcCards.length) % fcCards.length;
+        fcRender();
+    };
+
+    window.fcNextCard = function() {
+        if (!fcCards.length) return;
+        fcIndex = (fcIndex + 1) % fcCards.length;
+        fcRender();
+    };
+
+    window.fcShuffle = function() {
+        for (let i = fcCards.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcCards[i], fcCards[j]] = [fcCards[j], fcCards[i]];
+        }
+        fcIndex = 0;
+        fcRender();
+    };
+
+    window.fcToggleStartSide = function() {
+        fcShowMeaningFirst = !fcShowMeaningFirst;
+        fcRender();
+    };
+
+    window.fcToggleViewMode = function() {
+        fcGridMode = !fcGridMode;
+        document.getElementById("fcDeckView").style.display = fcGridMode ? "none" : "block";
+        document.getElementById("fcGridView").style.display = fcGridMode ? "grid" : "none";
+        document.getElementById("fcViewModeBtn").textContent = fcGridMode ? "Één kaart tonen" : "Alle 28 kaarten tonen";
+        if (fcGridMode) fcRenderGrid();
+    };
+
+    window.fcToggleCollapse = function() {
+        fcCollapsed = !fcCollapsed;
+        document.getElementById("fcBody").style.display = fcCollapsed ? "none" : "block";
+        document.getElementById("fcCollapseBtn").textContent = fcCollapsed ? "Flashcards tonen" : "Verbergen";
+    };
+
+    // =========================================================================
     // NAVIGATIE, SCOREBORD & KLASSIKALE 5-SECONDEN AFSLUITING
     // =========================================================================
     window.showPhase = function(num) {
@@ -1327,6 +1537,7 @@
         renderPhase2Sentences();
         renderPhase3Items();
         buildCrossword();
+        initFlashcards();
 
         if (isTeacherUser) {
             fase1Voltooid = true; fase2Afgerond = true; fase3Afgerond = true;
