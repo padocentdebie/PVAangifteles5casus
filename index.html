@@ -496,9 +496,11 @@
         waarmee_basis: { category: "geweld", first: `"Gewoon met z'n blote hande, gappie! Hij had geen mes, geen stok en geen enkel voorwerp vast!"`, repeat: `Met z'n blote hande zei ik toch! Niks geen wapen of voorwerp!` },
         waarmee_handen: { category: "geweld", first: `*kijkt je fel aan* "Nee man, niet met één hand! Allebei tegelijk! Z'n linkerhand én z'n rechterhand, met z'n volle gewicht d'r achter!"`, repeat: `Allebei z'n hande! Links én rechts tegelijk!` },
         handen_positie: { category: "geweld", first: `"Hij stond recht voor m'n neus op die krappe overloop, zette allebei z'n platte handpalme — links en rechts naast mekaar — keihard hoog hier op m'n borst, net onder m'n sleutelbene! En toen stootte die me met volle kracht achterover!"`, repeat: `Hoog op m'n borst, net onder m'n sleutelbene, allebei z'n platte handpalme recht vooruit!` },
+        kracht_duw: { category: "geweld", first: `*trekt een pijnlijk gezicht en grijpt naar d'r borst* "Hâh hard die duw was?! Nou, ik zal je zegge gappie: die wause krent stootte me niet effe zachtjes weg ofzo, hij knalde z'n hele gewicht d'r achter! 't Was een keiharde, misselijke opdonder hoog op m'n borst — 't sloeg me in één keer de adem uit m'n lijf en 't deed verdomd veel zeer, joh! Alsof je tege een betonne muur opliep, zo hard en pijnlijk pleurde die me achterover die trap af!"`, repeat: `Keihard en verdomd pijnlijk, gappie! Met z'n volle gewicht vol op m'n borst, 't sloeg me meteen de adem uit m'n lijf!` },
         exacte_quote: { category: "geweld", first: `*trilt van woede* "Vlak terwijl die me duwde schreeuwde die recht in m'n bek: 'Donder nou es echt naar beneje!' Letterlijk die woorde!"`, repeat: `"Donder nou es echt naar beneje!" — dat riep die laffe krent letterlijk!` },
         val_en_redding: { category: "geweld", first: `*wrijft over d'r onderrug* "Ik liep op sokke, hè! Dat laminaat en die gelakte houte traptrede zijn spekglad, zonder loper of antislip, dus ik had nul grip! Ik klapte dubbel op de bovenste trede en stuiterde drie trede keihard naar beneje. Ik schoot bijna door naar dat zwarte metalen schoenenrek in de gang, maar op 't allerlaatste moment greep ik met m'n linkerhand de houte trapleuning vast. Daardoor kreeg m'n linkerschouder zo'n rotklap!"`, repeat: `Op sokke op dat spekgladde hout en laminaat, drie trede naar beneje gestuiterd en met links de leuning gegrepe vlak voor dat metalen schoenenrek.` },
         arm_hoogte: { category: "letsel", first: `*probeert d'r linkerarm langzaam op te tillen, komt niet hoger dan d'r ribbenkast voordat ze een schelle gil geeft en d'r arm meteen slap laat zakken* "Auw!! Mot je kijke! Hoger komt-ie echt niet! Ik verga van de pijn in m'n linkerschouder en arm!"`, repeat: `*grimas van de pijn* "Ik til 'm echt niet nòg een keer op voor je, hij komt niet eens boven m'n ribbe uit!"` },
+        doel_aangifte: { category: "doel", first: `*kijkt je bloedserieus en strijdlustig aan* "Wâhrom ik aangifte doe?! Nou, heel simpel, gappie: ik wil dat die kerel van me keihard vervolgd wordt! Door jullie van de politie, de rechters, de hele santekraam! Laat 'm maar flink gestraft worde, zodat-ie 't in 't vervolg wel mooi uit z'n harses laat om ooit nog met z'n gore vingers aan me te komme!"`, repeat: `Vervolge die handel! Politie, rechters, de hele santekraam — zodat-ie 't in 't vervolg wel uit z'n hoofd laat om met z'n gore vingers aan me te komme!` },
         route_woning: { category: "decor", first: `"Als je bij mij door de voordeur binnenkomt, stap je in een lange, smalle benedenhal. Na een metertje of vier rechtdoor lope sta je pal voor een steile, dichte houte trap recht omhoog. Bovenaan die trap kom je meteen op de kleine vierkante overloop, met de deure naar de slaapkamer en de badkamer."`, repeat: `Voordeur, smalle gang van vier meter, steile dichte houte trap recht omhoog en boven zit je meteen op de overloop.` },
         decor_kaal: { category: "decor", first: `"Die overloop is echt kaal en kâhwt! De mure zijn helemaal kaal gestript — kaal stucwerk zonder behang of lijstjes. Op de vloer ligt goedkoop, glad lichtgrijs laminaat zonder kleedje, en aan 't plafond hangt alleen nog één los peertje aan een zwart draadje zonder lampenkap."`, repeat: `Kaal en kâhwt boven: gestripte mure, glad lichtgrijs laminaat zonder kleed en één los peertje aan een draad.` },
         decor_veranderlijk: { category: "decor", first: `"Het ziet d'r daar elke week weer anders uit, snap je! Sinds Wesley vaker blijft zijn we langzaam aan 't opknappe en herindele. Mure kaal getrokke, lamp d'raf gehaald, en hij schuift steeds spulle heen en weer. Vorige week stonde d'r nog verhuisdoze boven, die zijn weer weg. Echt zo'n veranderlijke bende qua verbouwing!"`, repeat: `We zijn aan 't opknappe en herindele sinds hij d'r vaak is, dus elke week staat of hangt 't daar weer anders.` },
@@ -513,7 +515,7 @@
 
     const SIG_ORDER = ["sig_postuur", "sig_kleding", "sig_hoofd", "sig_tattoos", "sig_schoenen"];
     const DECOR_ORDER = ["route_woning", "decor_kaal", "decor_veranderlijk", "decor_ordelijk"];
-    const GEWELD_ORDER = ["waarmee_basis", "waarmee_handen", "handen_positie", "exacte_quote", "val_en_redding", "arm_hoogte"];
+    const GEWELD_ORDER = ["waarmee_basis", "waarmee_handen", "handen_positie", "kracht_duw", "exacte_quote", "val_en_redding", "arm_hoogte"];
     let revealed = new Set(), lastCategory = "incident", fallbackIndex = 0;
 
     function formatPriscillaMessage(text) {
@@ -561,15 +563,24 @@
         if (/kind|zoon|dochter|vader|ex-man|ex\b/i.test(q)) matchedIds.push("kinderen");
         if (/waar is hij nu|gebleven|gevlucht|oppakken|aanhouden|waar zit hij/i.test(q)) matchedIds.push("verblijfplaats");
         if (/wanneer|hoe laat|hoelaat|welk tijdstip|tijd|vandaag|gister|hoe lang geleden/i.test(q)) matchedIds.push("wanneer");
-        if (/waarom|aanleiding|hoe begon|ruzie|telefoon|wasmand|berichtjes|vreemdgaan|andere/i.test(q)) matchedIds.push("aanleiding");
+        if ((/waarom/i.test(q) && !/waarom.*(aangifte|bent u hier|komt u)/i.test(q)) || /aanleiding|hoe begon|ruzie|telefoon|wasmand|berichtjes|vreemdgaan|andere/i.test(q)) matchedIds.push("aanleiding");
         if (/scheld|schold|gaslight|gek|lijp|spoken|zei hij (voor|eerst|toen)/i.test(q)) matchedIds.push("gaslighting");
+        if (/\b(mishandel\w*|geweld|in zijn werk|hoe (?:ging|is) (?:het|dat|dit) (?:precies )?gegaan|wat deed hij precies)\b/i.test(q)) {
+            if (!revealed.has("wat_gebeurd")) matchedIds.push("wat_gebeurd");
+            if (!revealed.has("handen_positie")) matchedIds.push("handen_positie");
+            if (!revealed.has("kracht_duw")) matchedIds.push("kracht_duw");
+            if (revealed.has("wat_gebeurd") && revealed.has("handen_positie") && revealed.has("kracht_duw")) matchedIds.push("kracht_duw");
+        }
+        if (/\b(kracht|hoe hard|hardheid|stevig|zachtjes|met kracht|deed.*pijn|pijnlijk|erg pijn|viel.*mee)\b/i.test(q)) matchedIds.push("kracht_duw");
+        if (/\b(doel|waarom.*aangifte|reden.*aangifte|wat wil(?:t)? (?:u|je) (?:bereiken|dat er gebeurt|met (?:de|uw|je) aangifte)|vervolg\w*|straf\w*|rechter\w*|aanklacht|berechten|wat moet er (?:nu )?gebeuren)\b/i.test(q)) matchedIds.push("doel_aangifte");
         if (/waarmee|wapen|voorwerp|iets vast|stok|mes/i.test(q)) matchedIds.push("waarmee_basis");
         if (/(één|een|twee|beide|allebei|welke) hand|links of rechts|rechter of linker|met links|met rechts|met twee/i.test(q) && !/leuning/i.test(q)) matchedIds.push("waarmee_handen");
         if (/(waar|hoe|positie|plaats).*(hand|duw|raakte)|op welk deel|op je lichaam|borst|sleutelbeen/i.test(q)) matchedIds.push("handen_positie");
-        if (/duw(de|en)?\b/i.test(q) && !matchedIds.includes("waarmee_basis") && !matchedIds.includes("waarmee_handen") && !matchedIds.includes("handen_positie")) {
+        if (/duw(de|en)?\b/i.test(q) && !matchedIds.includes("waarmee_basis") && !matchedIds.includes("waarmee_handen") && !matchedIds.includes("handen_positie") && !matchedIds.includes("kracht_duw")) {
             if (!revealed.has("waarmee_basis")) matchedIds.push("waarmee_basis");
             else if (!revealed.has("waarmee_handen")) matchedIds.push("waarmee_handen");
-            else matchedIds.push("handen_positie");
+            else if (!revealed.has("handen_positie")) matchedIds.push("handen_positie");
+            else matchedIds.push("kracht_duw");
         }
         if (/riep|schreeuw|letterlijk|exacte woorden|precies zei|wat zei hij (tijdens|bij|toen)/i.test(q)) matchedIds.push("exacte_quote");
         if (/val|gevallen|trap af|treden|leuning|gevaarlijk|glad|sokken|grip|schoenenrek|redding|vastgreep/i.test(q) && !/route|bereik|kom je/i.test(q)) matchedIds.push("val_en_redding");
